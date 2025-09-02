@@ -1,169 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Validador • DEMO estático</title>
-  <meta name="description" content="Exemplo de site estático para GitHub Pages. Não envia dados para servidor.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>União Sinistra - Discord</title>
   <style>
-    :root {
-      --bg1: #0f172a; /* slate-900 */
-      --bg2: #020617; /* slate-950 */
-      --fg: #e2e8f0;  /* slate-200 */
-      --muted: #94a3b8; /* slate-400 */
-      --brand: #60a5fa; /* blue-400 */
-      --accent: #a78bfa; /* violet-400 */
-      --success: #34d399; /* emerald-400 */
-      --danger: #f87171; /* red-400 */
-    }
-
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-
     body {
-      margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color: var(--fg);
-      background: radial-gradient(1200px 800px at 10% -10%, rgba(96,165,250,.15), transparent 60%),
-                  radial-gradient(1000px 700px at 110% 10%, rgba(167,139,250,.12), transparent 60%),
-                  linear-gradient(160deg, var(--bg2), var(--bg1));
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
     }
-
-    .card {
-      width: 100%;
-      max-width: 560px;
-      background: rgba(2,6,23,.6);
-      border: 1px solid rgba(148,163,184,.2);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(2,6,23,.6), inset 0 1px 0 rgba(255,255,255,.05);
-      backdrop-filter: blur(8px);
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
     }
-
-    .title {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
-      font-size: 20px; font-weight: 700;
+    a.discord-btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #5865F2;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2em;
+      border-radius: 10px;
+      transition: 0.3s;
     }
-    .title .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(45deg, var(--brand), var(--accent)); box-shadow: 0 0 20px rgba(99,102,241,.6); }
-    .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 14px; }
-
-    .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(148,163,184,.25);
-      background: rgba(15,23,42,.7);
-      color: var(--fg);
-      outline: none;
-      font-size: 14px;
-      transition: border .15s ease, box-shadow .15s ease;
+    a.discord-btn:hover {
+      background: #404EED;
     }
-    input[type="text"]::placeholder { color: #64748b; }
-    input[type="text"]:focus { border-color: rgba(96,165,250,.6); box-shadow: 0 0 0 4px rgba(96,165,250,.12); }
-
-    button {
-      padding: 0 18px; min-width: 120px; height: 44px;
-      border-radius: 12px; border: 1px solid rgba(96,165,250,.3);
-      color: white; background: linear-gradient(45deg, var(--brand), var(--accent));
-      font-weight: 700; letter-spacing: .2px;
-      display: inline-grid; place-items: center; cursor: pointer;
-      transition: transform .06s ease, filter .2s ease, box-shadow .2s ease;
-      box-shadow: 0 10px 30px rgba(96,165,250,.25);
-    }
-    button:hover { filter: brightness(1.05); }
-    button:active { transform: translateY(1px); }
-    button[disabled] { opacity: .6; cursor: not-allowed; }
-
-    .status {
-      margin-top: 16px; padding: 12px 14px; border-radius: 14px;
-      background: rgba(15,23,42,.6); border: 1px dashed rgba(148,163,184,.25);
-      font-size: 14px; color: var(--muted);
-      min-height: 56px; display: grid; align-content: center;
-    }
-
-    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .ok { background: rgba(16,185,129,.15); color: #a7f3d0; border: 1px solid rgba(16,185,129,.2); }
-    .fail { background: rgba(248,113,113,.15); color: #fecaca; border: 1px solid rgba(248,113,113,.2); }
-    .spin { width: 14px; height: 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.2); border-top-color: white; animation: r .7s linear infinite; }
-    @keyframes r { to { transform: rotate(1turn); } }
-
-    footer { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
-    footer a { color: #c4b5fd; text-decoration: none; }
   </style>
 </head>
 <body>
-  <!-- 
-    DEMO SEGURO: Este arquivo mostra um layout "estilo checker" puramente no navegador.
-    ⚠️ Não colete informações sensíveis, tokens ou credenciais.
-    ⚠️ Não simule verificação de serviços de terceiros sem autorização. 
-    GitHub Pages é estático: não há backend nem banco de dados.
-  -->
-  <main class="card" role="region" aria-label="Validador demo">
-    <div class="title"><span class="dot" aria-hidden="true"></span> Validador • DEMO estático</div>
-    <div class="subtitle">Exemplo para publicar no <strong>GitHub Pages</strong>. Digite qualquer texto e clique em <em>Validar</em> para ver o fluxo de interface rodando 100% no navegador.</div>
-
-    <div class="row">
-      <input id="code" type="text" placeholder="Cole seu texto aqui (ex.: ABCD-1234)" autocomplete="off" />
-      <button id="btn">Validar</button>
-    </div>
-
-    <div id="status" class="status">Nada validado ainda.</div>
-
-    <footer>
-      <p>Este é apenas um <strong>exemplo</strong>. Para funcionalidades reais, use uma API sua e siga as políticas do serviço.</p>
-    </footer>
-  </main>
-
-  <script>
-    const input = document.getElementById('code');
-    const btn = document.getElementById('btn');
-    const box = document.getElementById('status');
-
-    function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
-
-    function setLoading(){
-      btn.disabled = true;
-      btn.dataset.prev = btn.textContent;
-      btn.textContent = 'Validando…';
-      box.innerHTML = '<span class="badge"><span class="spin" aria-hidden="true"></span> Processando…</span>';
-    }
-    function clearLoading(){
-      btn.disabled = false;
-      btn.textContent = btn.dataset.prev || 'Validar';
-    }
-
-    btn.addEventListener('click', async () => {
-      const value = (input.value || '').trim();
-      if (!value) {
-        box.innerHTML = '<span class="badge fail">Digite algo para validar</span>';
-        input.focus();
-        return;
-      }
-
-      setLoading();
-      // Simulação de "checagem" no front-end (sem servidor)
-      await sleep(800 + Math.random()*600);
-
-      // Regras de exemplo (apenas para demonstração):
-      const isOK = value.length >= 8 && /[A-Za-z]/.test(value) && /\d/.test(value);
-      if (isOK) {
-        box.innerHTML = '<span class="badge ok">Válido (simulado)</span> Seu texto parece no formato certo.';
-      } else {
-        box.innerHTML = '<span class="badge fail">Inválido (simulado)</span> Dica: use letras e números, mínimo de 8 caracteres.';
-      }
-
-      clearLoading();
-    });
-
-    // UX extra: Enter para validar
-    input.addEventListener('keydown', (e)=>{
-      if(e.key === 'Enter') btn.click();
-    });
-  </script>
+  <h1>🔥 Bem-vindo à União Sinistra 🔥</h1>
+  <p>Junte-se ao nosso servidor e faça parte da comunidade!</p>
+  <a class="discord-btn" href="https://discord.gg/JZtgfPTe" target="_blank">
+    Entrar no Discord
+  </a>
 </body>
 </html>
